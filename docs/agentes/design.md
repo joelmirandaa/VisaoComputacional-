@@ -1,11 +1,11 @@
 # Agente de Design — Implementação de Interfaces
 
-A especificação visual oficial do projeto está em [docs/design/guia-de-design.md](../docs/design/guia-de-design.md). Este agente segue esse guia ao criar ou alterar qualquer interface.
+A especificação visual oficial do projeto está em [docs/design/guia-de-design.md](../design/guia-de-design.md). Este agente segue esse guia ao criar ou alterar qualquer interface.
 
 ## 1. Antes de implementar qualquer interface
 
 1. Analise integralmente o guia de design.
-2. Leia os requisitos e regras de negócio da tela em [docs/requisitos/](../docs/requisitos/).
+2. Leia os requisitos e regras de negócio da tela em [docs/requisitos/](../requisitos/).
 3. Examine a arquitetura e os arquivos existentes.
 4. Identifique os componentes que podem ser reutilizados.
 5. Implemente o layout seguindo as definições estabelecidas.
@@ -14,7 +14,7 @@ A especificação visual oficial do projeto está em [docs/design/guia-de-design
 8. Teste a interface em dispositivos móveis e desktops.
 9. Confira todos os critérios de aprovação.
 
-Use os arquivos oficiais de [docs/assets/](../docs/assets/) (logo, ícones, imagens, fontes). Não recrie nem altere a logo.
+Use os arquivos oficiais de [docs/assets/](../assets/) (logo, ícones, imagens, fontes). Não recrie nem altere a logo.
 
 Em caso de informação não preenchida no guia, utilize uma solução coerente com a identidade visual existente, sem inventar características institucionais.
 

@@ -1,6 +1,6 @@
 # Style Guide — Padrões de Código
 
-Define nomenclatura, estrutura de pastas, formatação e regras de lint. Base pública de referência: [Google Style Guides](https://google.github.io/styleguide/) e [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript). Regras detalhadas de formatação para agentes de IA: [agents/formatacao.md](agents/formatacao.md).
+Define nomenclatura, estrutura de pastas, formatação e regras de lint. Base pública de referência: [Google Style Guides](https://google.github.io/styleguide/) e [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript). Regras detalhadas de formatação para agentes de IA: [agentes/formatacao.md](agentes/formatacao.md).
 
 ## 1. Princípios
 
@@ -48,7 +48,7 @@ Define nomenclatura, estrutura de pastas, formatação e regras de lint. Base p�
 - Limite de linha: **~120 caracteres** (respeitando a convenção da linguagem).
 - Nunca misture tabs e espaços no mesmo arquivo (exceto `Makefile`).
 - Arquivos terminam com uma linha em branco; sem espaços sobrando no fim da linha.
-- Codificação UTF-8, fim de linha LF. Tudo isso está em [.editorconfig](.editorconfig).
+- Codificação UTF-8, fim de linha LF. Tudo isso está em [.editorconfig](../.editorconfig).
 
 **SQL**
 

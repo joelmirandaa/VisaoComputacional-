@@ -1,7 +1,6 @@
 # Protocolo Serial PC ↔ Arduino
 
-Este projeto não tem API HTTP: o contrato entre o PC e o firmware é este protocolo de texto pela USB serial. Ele
-substitui o `openapi.yaml` do modelo. Escrito antes do código: mudou aqui, mude no PC e no firmware.
+Este projeto não tem API HTTP: o contrato entre o PC e o firmware é este protocolo de texto pela USB serial. Escrito antes do código: mudou aqui, mude no PC e no firmware.
 
 ## Transporte
 

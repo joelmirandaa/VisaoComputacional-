@@ -4,7 +4,7 @@ Faça uma auditoria completa de desempenho no projeto e implemente as melhorias 
 
 **Objetivo principal:** eliminar lentidão, reduzir o tempo de carregamento das páginas, diminuir o consumo de recursos do servidor e melhorar a experiência dos usuários, principalmente em dispositivos móveis e conexões lentas.
 
-Não se limite a recomendações. Analise o código existente, identifique os problemas e implemente as correções necessárias. Use como metas os requisitos não funcionais de desempenho em [docs/requisitos/requisitos-nao-funcionais.md](../docs/requisitos/requisitos-nao-funcionais.md).
+Não se limite a recomendações. Analise o código existente, identifique os problemas e implemente as correções necessárias. Use como metas os requisitos não funcionais de desempenho em [docs/requisitos/requisitos-nao-funcionais.md](../requisitos/requisitos-nao-funcionais.md).
 
 ## 1. Carregamento e experiência do usuário
 

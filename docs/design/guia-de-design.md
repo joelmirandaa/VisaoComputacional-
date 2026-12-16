@@ -1,7 +1,7 @@
 # Guia de Design e Padrão Visual do Projeto
 
 > Referência visual da tela do robô (janela pygame no PC e, depois, OLED 128x64). O agente de design
-> ([agents/design.md](../../agents/design.md)) segue este documento. Itens marcados "a definir" serão fechados na fase 1.
+> ([docs/agentes/design.md](../agentes/design.md)) segue este documento. Itens marcados "a definir" serão fechados na fase 1.
 
 ## 1. Identificação do projeto
 

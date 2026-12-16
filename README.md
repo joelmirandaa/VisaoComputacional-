@@ -92,15 +92,16 @@ Não há servidor. "Deploy" é gravar o firmware no Arduino (`pio run --target u
 
 ```
 .
-├── agents/        # instruções dos agentes de IA
-├── docs/          # requisitos, ADRs, arquitetura, protocolo serial, design, roadmap
+├── .claude/       # CLAUDE.md (aponta para o AGENTS.md)
+├── .github/       # CONTRIBUTING.md: fluxo de trabalho e padrão de commits
+├── docs/          # requisitos, ADRs, arquitetura, protocolo, design, roadmap, STYLEGUIDE, agentes/
 ├── firmware/      # C++ do Arduino Uno (PlatformIO)
 ├── hardware/      # lista de materiais, ligações elétricas, peças 3D/CAD
 ├── pc/            # aplicação Python: visão, solver, planejador, interface
-├── AGENTS.md      # regras gerais para agentes de IA
+├── AGENTS.md      # regras gerais para agentes de IA (precisa ficar na raiz)
 ├── CHANGELOG.md
-├── CONTRIBUTING.md  # fluxo de trabalho e padrão de commits
-└── STYLEGUIDE.md
+├── LICENSE
+└── README.md
 ```
 
 Índice da documentação: [docs/README.md](docs/README.md).

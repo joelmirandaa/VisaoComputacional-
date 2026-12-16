@@ -37,8 +37,8 @@ O módulo `pc/src/visaocubo/cubo` não pode ter I/O nem depender de outros módu
 
 ## 3. Regras obrigatórias
 
-- Siga o [STYLEGUIDE.md](STYLEGUIDE.md) e [agents/formatacao.md](agents/formatacao.md).
-- Siga o padrão de commits do [CONTRIBUTING.md](CONTRIBUTING.md): `tipo: descrição curta`.
+- Siga o [docs/STYLEGUIDE.md](docs/STYLEGUIDE.md) e [docs/agentes/formatacao.md](docs/agentes/formatacao.md).
+- Siga o padrão de commits do [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md): `tipo: descrição curta`.
 - **Não faça commit nem push sem autorização explícita.** Analise o `git diff` antes de qualquer commit.
 - Não descarte alterações existentes.
 - Não introduza dependências ou mudanças estruturais desnecessárias.
@@ -51,10 +51,10 @@ O módulo `pc/src/visaocubo/cubo` não pode ter I/O nem depender de outros módu
 
 | Agente | Arquivo | Quando usar |
 | --- | --- | --- |
-| Formatação | [agents/formatacao.md](agents/formatacao.md) | Sempre ao criar, editar ou formatar código |
-| Design | [agents/design.md](agents/design.md) | Criar ou alterar interfaces |
-| Performance | [agents/otimizacao-performance.md](agents/otimizacao-performance.md) | Auditoria e otimização de velocidade |
-| Segurança | [agents/auditoria-seguranca.md](agents/auditoria-seguranca.md) | Auditoria de segurança antes de publicar |
+| Formatação | [docs/agentes/formatacao.md](docs/agentes/formatacao.md) | Sempre ao criar, editar ou formatar código |
+| Design | [docs/agentes/design.md](docs/agentes/design.md) | Criar ou alterar interfaces |
+| Performance | [docs/agentes/otimizacao-performance.md](docs/agentes/otimizacao-performance.md) | Auditoria e otimização de velocidade |
+| Segurança | [docs/agentes/auditoria-seguranca.md](docs/agentes/auditoria-seguranca.md) | Auditoria de segurança antes de publicar |
 
 ## 5. Ao terminar uma tarefa
 

@@ -64,4 +64,4 @@ refactor: simplifica servico de pagamentos
 ## 4. Versões
 
 - [SemVer](https://semver.org/lang/pt-BR/): `MAJOR.MINOR.PATCH`.
-- Ao lançar uma versão: atualize o [CHANGELOG.md](CHANGELOG.md) e crie a tag `vX.Y.Z`.
+- Ao lançar uma versão: atualize o [CHANGELOG.md](../CHANGELOG.md) e crie a tag `vX.Y.Z`.
