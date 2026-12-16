@@ -36,32 +36,23 @@ classDiagram
 
 | Arquivo | Conteúdo | Versionado? |
 | --- | --- | --- |
-| `pc/dados/calibracao-cores.json` | Referência HSV/Lab de cada cor (RF-009) | Não (depende da luz e do cubo) |
 | `pc/dados/sessoes/AAAAMMDD-HHMMSS.json` | Log de cada execução (RNF-013) | Não |
 | `firmware/include/poses.h` | Ângulos dos servos de cada pose | Sim |
 
-### `calibracao-cores.json`
-
-```json
-{
-  "criado_em": "2026-12-15T10:00:00",
-  "espaco": "lab",
-  "cores": {
-    "U": [95.1, -0.5, 1.2],
-    "R": [52.3, 60.1, 40.0]
-  }
-}
-```
+A calibração das cores não usa arquivo: os centros das faces servem de referência a cada leitura (ADR-0007).
 
 ### Sessão
 
+Gerado por `pc/src/visaocubo/sessao.py` ao final de cada resolução. O campo `primitivas` entra na fase 3.
+
 ```json
 {
-  "inicio": "2026-12-15T10:05:00",
+  "inicio": "2026-12-16T10:05:00",
+  "origem": "camera",
   "estado_lido": "DRLUUBFBRBLURRLRUBLRDDFDLFUFUFFDBRDUBRUFLLFDDBFLUBLRBD",
   "solucao": ["D2", "R'", "D'", "F2"],
-  "primitivas": 52,
-  "tempos_s": { "leitura": 40.2, "calculo": 0.3, "execucao": 280.5 },
+  "movimentos": 19,
+  "tempos_s": { "leitura": 40.2, "calculo": 0.01, "execucao": 8.5 },
   "resultado": "resolvido"
 }
 ```

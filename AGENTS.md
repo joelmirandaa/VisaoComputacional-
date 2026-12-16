@@ -25,6 +25,7 @@ pytest                             # testes
 pio run                            # compilar (build)
 pio run --target upload            # gravar no Arduino
 pio test -e native                 # testes da lógica do firmware no PC
+pio run -e teste_stepper -t upload # teste de bancada do motor de passo (src/bancada/)
 ```
 
 Rode lint e testes da parte alterada antes de considerar uma tarefa concluída.

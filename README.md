@@ -47,7 +47,7 @@ Os porquês de cada escolha estão nos [ADRs](docs/adr/).
 
 - Git
 - Python `>= 3.11` (recomendado 3.12, que tem pacotes prontos de todas as dependências)
-- PlatformIO Core (`pipx install platformio`) ou a extensão PlatformIO do VS Code
+- PlatformIO Core (`pipx install platformio` ou `pip install platformio` num venv) ou a extensão PlatformIO do VS Code
 - Webcam USB (Tomate MT-1081) e Arduino Uno R3 ligado via USB (só a partir das fases 2 e 4)
 
 ## Instalação
@@ -57,21 +57,37 @@ git clone https://github.com/joelmirandaa/VisaoComputacional-.git visaocubo
 cd visaocubo
 cp .env.example .env            # ajuste porta serial e índice da câmera
 cd pc
-python3 -m venv .venv
+uv venv --python 3.12 .venv     # ou: python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+uv pip install -e ".[dev]"      # ou: pip install -e ".[dev]"
 ```
 
 ## Rodando localmente
 
 ```bash
-# Aplicação do PC (simulador / interface), dentro de pc/ com o venv ativo
+# Aplicação do PC, dentro de pc/ com o venv ativo
 python -m visaocubo
 
 # Firmware: compilar e gravar no Arduino Uno, dentro de firmware/
 pio run --target upload
 pio device monitor              # monitor serial a 115200 baud
+
+# Teste de bancada do motor de passo (roteiro em docs/qualidade/testes-de-bancada.md)
+pio run -e teste_stepper --target upload
 ```
+
+### Como usar
+
+1. **Rostinho:** aperte `Espaço` para ler o cubo com a câmera ou `S` para o simulador.
+2. **Leitura:** siga a tela. Mostre cada face encaixada na grade branca, com a cor indicada em cima, e aperte
+   `Espaço`. A ordem é verde, vermelho, azul, laranja, branco (topo) e amarelo (base). `Backspace` volta uma face.
+3. **Conferir:** confira as cores na planificação. Se alguma estiver errada, clique nela para trocar. Aperte `Enter`
+   para resolver.
+4. **Solução:** o cubo 3D anima cada movimento. `Espaço` pausa, `N` avança um passo e `+`/`-` mudam a velocidade.
+5. **Resultado:** a tela mostra os movimentos e os tempos e depois o rostinho comemora. Cada execução fica salva em
+   `pc/dados/sessoes/`.
+
+No simulador, `E` embaralha e `Enter` resolve. Arraste o mouse sobre o cubo 3D para girar a vista.
 
 ## Testes
 

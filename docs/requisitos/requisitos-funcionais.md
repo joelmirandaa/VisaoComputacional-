@@ -9,17 +9,17 @@ Descrevem **o que** o sistema deve fazer. Cada requisito tem um ID estável — 
 
 | ID | Nome | Módulo | Fase | Prioridade | Status |
 | --- | --- | --- | --- | --- | --- |
-| RF-001 | Representar o estado do cubo | cubo | 1 | Must | Proposto |
-| RF-002 | Embaralhar o cubo no simulador | cubo | 1 | Must | Proposto |
-| RF-003 | Mostrar o cubo e as 6 faces na tela | interface | 1 | Must | Proposto |
-| RF-004 | Calcular a solução | solver | 1 | Must | Proposto |
-| RF-005 | Animar a solução passo a passo | interface | 1 | Must | Proposto |
-| RF-006 | Rostinho feliz piscando | interface | 1 | Should | Proposto |
-| RF-007 | Tela de resultado (movimentos e tempo) | interface | 1 | Must | Proposto |
-| RF-008 | Ler as 6 faces pela câmera | visao | 2 | Must | Proposto |
-| RF-009 | Calibrar as cores | visao | 2 | Should | Proposto |
-| RF-010 | Validar o estado lido | cubo | 2 | Must | Proposto |
-| RF-011 | Corrigir manualmente uma cor lida | interface | 2 | Could | Proposto |
+| RF-001 | Representar o estado do cubo | cubo | 1 | Must | Concluído |
+| RF-002 | Embaralhar o cubo no simulador | cubo | 1 | Must | Concluído |
+| RF-003 | Mostrar o cubo e as 6 faces na tela | interface | 1 | Must | Concluído |
+| RF-004 | Calcular a solução | solver | 1 | Must | Concluído |
+| RF-005 | Animar a solução passo a passo | interface | 1 | Must | Concluído |
+| RF-006 | Rostinho feliz piscando | interface | 1 | Should | Concluído |
+| RF-007 | Tela de resultado (movimentos e tempo) | interface | 1 | Must | Concluído |
+| RF-008 | Ler as 6 faces pela câmera | visao | 2 | Must | Em desenvolvimento |
+| RF-009 | Calibrar as cores | visao | 2 | Should | Concluído |
+| RF-010 | Validar o estado lido | cubo | 2 | Must | Concluído |
+| RF-011 | Corrigir manualmente uma cor lida | interface | 2 | Could | Concluído |
 | RF-012 | Planejar as primitivas do robô | planejador | 3 | Must | Proposto |
 | RF-013 | Simular o robô sem hardware | robo | 3 | Should | Proposto |
 | RF-014 | Executar comandos recebidos pela serial | firmware | 4 | Must | Proposto |
@@ -80,13 +80,14 @@ Descrevem **o que** o sistema deve fazer. Cada requisito tem um ID estável — 
 ## RF-008 — Ler as 6 faces pela câmera
 
 - **Descrição:** O sistema captura uma imagem de cada face, localiza a grade 3x3 e classifica as 9 cores de cada face.
-- **Pré-condições:** câmera conectada e cores calibradas (RF-009).
+- **Pré-condições:** câmera conectada; a face é encaixada na grade-guia da tela (ADR-0007).
 - **Requisitos não funcionais relacionados:** RNF-003
+- **Situação:** funciona com fotos sintéticas nos testes; falta medir com o cubo real e a webcam Tomate.
 
 ## RF-009 — Calibrar as cores
 
-- **Descrição:** Com o cubo resolvido diante da câmera, o sistema aprende a referência de cada uma das 6 cores e salva
-  em arquivo.
+- **Descrição:** A cada leitura, o centro de cada face serve de referência para a sua cor, medido na mesma luz
+  (ADR-0007). Não há arquivo de calibração.
 
 ## RF-010 — Validar o estado lido
 

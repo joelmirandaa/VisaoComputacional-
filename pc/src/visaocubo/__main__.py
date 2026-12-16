@@ -1,11 +1,17 @@
-"""Ponto de entrada: `python -m visaocubo`."""
+"""Ponto de entrada: `python -m visaocubo` (ou o comando `visaocubo`)."""
 
-from visaocubo import __version__
+import logging
+
+from visaocubo.config import carregar_config
 
 
 def main() -> None:
-    """Inicia a aplicação. Na fase 0 só confirma que o pacote está instalado."""
-    print(f"VisãoCubo v{__version__} — esqueleto pronto. Próximo passo: simulador visual (fase 1).")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+
+    # Importado aqui para `--help`/testes não abrirem janela nem carregarem o pygame à toa.
+    from visaocubo.interface.app import App
+
+    App(carregar_config()).executar()
 
 
 if __name__ == "__main__":
