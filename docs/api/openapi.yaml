@@ -1,0 +1,42 @@
+openapi: 3.1.0
+info:
+  title: Nome do Projeto API
+  version: 0.1.0
+  description: Contrato da API. Escrito antes do código (API-first).
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Local
+paths:
+  /health:
+    get:
+      summary: Verifica se a API está no ar
+      operationId: getHealth
+      tags: [Sistema]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Erro:
+      type: object
+      required: [codigo, mensagem]
+      properties:
+        codigo:
+          type: string
+          example: RECURSO_NAO_ENCONTRADO
+        mensagem:
+          type: string
+          example: Recurso não encontrado.

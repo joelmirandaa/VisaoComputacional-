@@ -1,0 +1,59 @@
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+secrets/
+
+# Dependências
+node_modules/
+vendor/
+.venv/
+venv/
+__pycache__/
+
+# Build
+dist/
+build/
+out/
+target/
+.next/
+coverage/
+
+# Logs e temporários
+*.log
+logs/
+tmp/
+*.tmp
+
+# Uploads locais
+uploads/
+storage/*
+!storage/.gitkeep
+
+# IDE / SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Configuração local de agentes
+.claude/settings.local.json
+
+# PlatformIO (firmware)
+.pio/
+firmware/.pio/
+
+# Python
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Dados gerados (calibração, logs de sessão)
+pc/dados/*
+!pc/dados/.gitkeep
