@@ -12,6 +12,7 @@ from pathlib import Path
 @dataclass
 class Sessao:
     origem: str  # "camera" ou "simulador"
+    modo: str = "automatico"  # "automatico" (a tela anima) ou "guiado" (a pessoa gira o cubo junto)
     inicio: datetime = field(default_factory=datetime.now)
     estado_lido: str = ""
     solucao: str = ""
@@ -38,6 +39,7 @@ class Sessao:
         dados = {
             "inicio": self.inicio.isoformat(timespec="seconds"),
             "origem": self.origem,
+            "modo": self.modo,
             "estado_lido": self.estado_lido,
             "solucao": self.solucao.split(),
             "movimentos": self.movimentos,

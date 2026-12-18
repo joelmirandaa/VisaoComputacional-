@@ -23,7 +23,7 @@ _DICAS = {
     "F": "Segure o cubo com o branco em cima e o verde virado para a câmera.",
     "R": "Gire o cubo para a esquerda: agora o vermelho fica de frente.",
     "B": "Gire de novo para a esquerda: azul de frente.",
-    "L": "Mais uma vez para a esquerda: laranja de frente.",
+    "L": "Mais uma vez para a esquerda: preto de frente.",
     "U": "Volte ao verde de frente e incline o cubo para mostrar o topo (branco). O azul fica no alto.",
     "D": "Volte ao verde de frente e incline para o outro lado, mostrando a base (amarelo). O verde fica no alto.",
 }

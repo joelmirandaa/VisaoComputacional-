@@ -51,7 +51,7 @@ flowchart TB
 | `visao` | Câmera, localização da grade, classificação das cores, calibração | `cubo`, OpenCV |
 | `planejador` | Converte movimentos em primitivas do robô (RN-003) | `cubo` |
 | `robo` | Implementa o protocolo serial; versão simulada para testes (RF-013) | `pyserial` |
-| `interface` | Telas (rostinho, leitura, cubo, solução, resultado) | `cubo`, pygame |
+| `interface` | Telas (mascote, leitura, cubo, pensando, solução, guiada, resultado) | `cubo`, pygame |
 
 Regra: `cubo` não depende de nenhum outro módulo e não tem I/O, para ser 100% testável.
 
@@ -64,6 +64,8 @@ stateDiagram-v2
   Lendo --> Validando: 6 faces lidas
   Validando --> Lendo: inválido (nova leitura)
   Validando --> Resolvendo: válido
+  Validando --> Guiada: válido, modo guiado (a pessoa gira o cubo junto)
+  Guiada --> Resultado: último movimento feito
   Resolvendo --> Executando: solução + primitivas
   Executando --> Resultado: cubo resolvido
   Executando --> Erro: ERR do Arduino

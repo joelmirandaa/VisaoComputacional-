@@ -4,11 +4,15 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 import pygame
 
 from visaocubo.cubo import EstadoCubo, Movimento
 from visaocubo.interface import cores
+
+if TYPE_CHECKING:
+    from visaocubo.interface.app import App
 
 
 @dataclass
@@ -71,19 +75,42 @@ def desenhar_paragrafo(
     return y
 
 
-def desenhar_atalhos(superficie: pygame.Surface, fonte: pygame.font.Font, atalhos: Sequence[tuple[str, str]]) -> None:
-    """Barra no rodapé: `[Tecla] ação` (todas as ações têm atalho de teclado)."""
+@dataclass(frozen=True)
+class Atalho:
+    """Uma ação da barra do rodapé. Com `codigo`, vira botão clicável; sem, é só uma dica (ex.: girar com o mouse)."""
+
+    tecla: str
+    acao: str
+    codigo: int | None = None
+    ativo: bool = True
+
+
+def desenhar_atalhos(app: App, superficie: pygame.Surface, atalhos: Sequence[Atalho]) -> None:
+    """Barra no rodapé com um botão por ação, cada um com a tecla de atalho escrita (`ESPAÇO  CAPTURAR`)."""
     largura, altura = superficie.get_size()
     faixa = pygame.Rect(0, altura - 40, largura, 40)
-    pygame.draw.rect(superficie, cores.PAINEL, faixa)
-    x = 20
+    pygame.draw.rect(superficie, cores.MOLDURA, faixa)
+    pygame.draw.line(superficie, cores.MOLDURA_CLARA, faixa.topleft, faixa.topright, 2)
+    fonte = app.fontes.pequena
+    x = 12
 
-    for tecla, acao in atalhos:
-        retangulo = desenhar_texto(superficie, f"[{tecla}]", fonte, cores.PRINCIPAL, (x, faixa.centery), "midleft")
-        retangulo = desenhar_texto(
-            superficie, acao, fonte, cores.TEXTO_SECUNDARIO, (retangulo.right + 6, faixa.centery), "midleft"
-        )
-        x = retangulo.right + 22
+    for atalho in atalhos:
+        if atalho.codigo is None:
+            retangulo = desenhar_texto(
+                superficie,
+                f"{atalho.tecla}: {atalho.acao}",
+                fonte,
+                cores.TEXTO_SECUNDARIO,
+                (x + 4, faixa.centery),
+                "midleft",
+            )
+            x = retangulo.right + 16
+            continue
+
+        largura_botao = fonte.size(atalho.tecla.upper())[0] + fonte.size(atalho.acao.upper())[0] + 36
+        retangulo = pygame.Rect(x, faixa.y + 6, largura_botao, 28)
+        app.botao(superficie, retangulo, atalho.acao, atalho.codigo, atalho.ativo, atalho.tecla, fonte)
+        x = retangulo.right + 8
 
 
 def desenhar_barra_progresso(superficie: pygame.Surface, retangulo: pygame.Rect, fracao: float) -> None:

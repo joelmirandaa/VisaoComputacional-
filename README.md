@@ -79,12 +79,19 @@ pio run -e teste_stepper --target upload
 
 1. **Rostinho:** aperte `Espaço` para ler o cubo com a câmera ou `S` para o simulador.
 2. **Leitura:** siga a tela. Mostre cada face encaixada na grade branca, com a cor indicada em cima, e aperte
-   `Espaço`. A ordem é verde, vermelho, azul, laranja, branco (topo) e amarelo (base). `Backspace` volta uma face.
+   `Espaço`. A ordem é verde, vermelho, azul, preto, branco (topo) e amarelo (base). `Backspace` volta uma face.
 3. **Conferir:** confira as cores na planificação. Se alguma estiver errada, clique nela para trocar. Aperte `Enter`
-   para resolver.
+   para a tela resolver sozinha ou `G` para resolver junto (modo guiado). O mascote pensa e diz se é fácil ou difícil.
 4. **Solução:** o cubo 3D anima cada movimento. `Espaço` pausa, `N` avança um passo e `+`/`-` mudam a velocidade.
-5. **Resultado:** a tela mostra os movimentos e os tempos e depois o rostinho comemora. Cada execução fica salva em
+   **Modo guiado:** segure o cubo com o branco em cima e o verde de frente; a tela mostra um movimento por vez
+   ("Gire a DIREITA para cima"). Faça no seu cubo e aperte `Espaço`; `Backspace` volta um passo.
+5. **Resultado:** a tela mostra os movimentos e os tempos e depois o mascote comemora. Cada execução fica salva em
    `pc/dados/sessoes/`.
+
+Todas as ações têm botão (clique com o mouse) e tecla de atalho, escrita no próprio botão.
+
+O mascote acompanha todas as telas e muda de expressão (aguardando, pensando, correndo, fácil, difícil, erro,
+comemorando). Se ninguém mexer em nada por 30 s, ele cochila.
 
 No simulador, `E` embaralha e `Enter` resolve. Arraste o mouse sobre o cubo 3D para girar a vista.
 

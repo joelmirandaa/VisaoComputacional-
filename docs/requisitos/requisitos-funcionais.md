@@ -14,7 +14,7 @@ Descrevem **o que** o sistema deve fazer. Cada requisito tem um ID estável — 
 | RF-003 | Mostrar o cubo e as 6 faces na tela | interface | 1 | Must | Concluído |
 | RF-004 | Calcular a solução | solver | 1 | Must | Concluído |
 | RF-005 | Animar a solução passo a passo | interface | 1 | Must | Concluído |
-| RF-006 | Rostinho feliz piscando | interface | 1 | Should | Concluído |
+| RF-006 | Mascote com expressões | interface | 1 | Should | Concluído |
 | RF-007 | Tela de resultado (movimentos e tempo) | interface | 1 | Must | Concluído |
 | RF-008 | Ler as 6 faces pela câmera | visao | 2 | Must | Em desenvolvimento |
 | RF-009 | Calibrar as cores | visao | 2 | Should | Concluído |
@@ -28,6 +28,7 @@ Descrevem **o que** o sistema deve fazer. Cada requisito tem um ID estável — 
 | RF-017 | Fluxo autônomo completo | integração | 6 | Must | Proposto |
 | RF-018 | Dancinha de comemoração | firmware | 6 | Should | Proposto |
 | RF-019 | Mostrar rostinho e mensagens no OLED | firmware | 6 | Could | Proposto |
+| RF-020 | Resolução guiada (a pessoa resolve junto) | interface | 1 | Should | Concluído |
 
 ---
 
@@ -67,9 +68,22 @@ Descrevem **o que** o sistema deve fazer. Cada requisito tem um ID estável — 
 - **Critérios de aceite:**
   - [ ] Ao terminar a animação, o cubo da tela está resolvido.
 
-## RF-006 — Rostinho feliz piscando
+## RF-006 — Mascote com expressões
 
-- **Descrição:** Ao iniciar e ao terminar, a tela mostra um rostinho feliz que pisca a cada poucos segundos.
+- **Descrição:** O robô tem um mascote (cabeça branca, visor preto e olhos ciano brilhando) que aparece em todas as
+  telas, inclusive durante a coleta das imagens, e muda de expressão conforme o momento:
+  - **aguardando:** olhos abertos piscando e olhando em volta (tela inicial, esperando o usuário);
+  - **pensando:** olhos de lado com "?" (calculando a solução, juntando as cores lidas);
+  - **correndo:** olhos concentrados e linhas de velocidade (animação da solução, embaralhando);
+  - **difícil:** olhos "> <" e gota de suor (solução com mais de 18 movimentos);
+  - **fácil:** olhos "^ ^" (solução com até 18 movimentos, face capturada com sucesso);
+  - **erro:** olhos em espiral (câmera não abriu, cubo inválido);
+  - **comemorando:** olhos de coração e pulinhos (cubo resolvido);
+  - **sem resposta do usuário:** olhos fechados com "z z z" depois de 30 s sem tecla nem mouse.
+- **Critérios de aceite:**
+  - [x] As 8 expressões são desenhadas e animadas.
+  - [x] Na leitura, o mascote fala qual face mostrar e comemora cada face capturada.
+  - [x] Sem interação por 30 s, o mascote cochila; qualquer tecla ou mouse o acorda.
 
 ## RF-007 — Tela de resultado
 
@@ -138,6 +152,22 @@ Descrevem **o que** o sistema deve fazer. Cada requisito tem um ID estável — 
 ## RF-019 — Mostrar rostinho e mensagens no OLED
 
 - **Descrição:** Quando houver o display, o Arduino desenha o rostinho e mensagens curtas recebidas pelo comando `TELA`.
+
+## RF-020 — Resolução guiada (a pessoa resolve junto)
+
+- **Descrição:** Além da animação automática, a pessoa pode resolver o cubo na mão ao mesmo tempo que a tela, um
+  movimento por vez. A tela diz como segurar o cubo (branco em cima, verde de frente), mostra o movimento em notação,
+  a cor da face que gira, uma frase simples ("Gire a DIREITA para cima") e repete a animação 3D do movimento até a
+  pessoa apertar Espaço.
+- **Fluxo principal:**
+  1. Na tela de conferência, a pessoa aperta `G`.
+  2. O mascote pensa e diz se a solução é fácil ou difícil.
+  3. A tela mostra a posição inicial; `Espaço` começa.
+  4. Para cada movimento, a pessoa gira o cubo e aperta `Espaço`; `Backspace` volta um passo.
+  5. No último movimento, vai para a tela de resultado (a sessão salva `"modo": "guiado"`).
+- **Critérios de aceite:**
+  - [x] Seguindo todos os passos, o cubo da tela termina resolvido.
+  - [x] Voltar um passo desfaz o movimento.
 
 ---
 

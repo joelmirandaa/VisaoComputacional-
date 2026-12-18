@@ -18,6 +18,8 @@ câmera.
   arquivo de calibração: o sistema se calibra a cada leitura e aceita qualquer esquema de cores.
 - **9 por cor:** cada adesivo vai para o centro mais próximo, em ordem do par mais parecido para o menos parecido, sem
   passar de 9 adesivos por cor.
+- **Face L preta (2026-12-18):** os adesivos laranja foram trocados por pretos no cubo físico, porque mesmo com os
+  centros como referência o laranja ainda se confundia com o vermelho. O preto se separa pela luminosidade.
 - **Correção manual:** se algo sair errado, a validação (RN-002) avisa e a pessoa clica no adesivo para trocar a cor.
 
 ## Consequências
