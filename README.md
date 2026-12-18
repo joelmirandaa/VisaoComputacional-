@@ -1,18 +1,17 @@
-# VisãoCubo — Robô que resolve o cubo mágico
+# VisãoCubo - Robô que resolve o cubo mágico
 
 > Protótipo autônomo que lê as 6 faces de um cubo mágico 3x3 com uma webcam, calcula a solução e a executa com uma
-> base giratória e uma pinça robótica, mostrando tudo em uma telinha com um rostinho animado.
+> base giratória e uma pinça robótica, mostrando tudo em uma telinha.
 
 ## Sobre
-
 O usuário embaralha o cubo, coloca na base e aperta o botão. O robô:
 
-1. Mostra um rostinho feliz piscando ao ligar.
+1. Mostra um rostinho piscando ao ligar.
 2. Fotografa as 6 faces (a pinça vira o cubo, a base gira) e identifica as cores com visão computacional.
 3. Mostra o estado do cubo lido na tela e calcula a solução (algoritmo de duas fases de Kociemba, ~20 movimentos).
 4. Executa a solução: a pinça segura as camadas de cima e a base gira a camada de baixo; para mexer outras faces a pinça
    tomba o cubo.
-5. Mostra "OK, resolvido!", o número de movimentos e o tempo, faz uma dancinha de comemoração e volta ao rostinho.
+5. Mostra "resolvido!", o número de movimentos e o tempo, faz uma dancinha de comemoração e volta ao rostinho.
 
 O processamento pesado (visão, solução, interface) roda em um **computador** (Python). O **Arduino Uno** (C++) só
 controla motores, sensores e botão, recebendo comandos pela USB.
